@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="no" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiksData Helpdesk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- ═══════════════════════════════════════════
+     LOGIN
+═══════════════════════════════════════════ -->
+<div id="login-container">
+    <div class="login-box">
+        <div class="login-logo">
+            <span class="logo-mark">FD</span>
+            <div>
+                <h1>FiksData</h1>
+                <p class="login-subtitle">Helpdesk System</p>
+            </div>
+        </div>
+
+        <div class="tab-switcher">
+            <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Logg inn</button>
+            <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Registrer</button>
+        </div>
+
+        <!-- Login form -->
+        <div id="loginForm">
+            <div class="input-group">
+                <label>E-post</label>
+                <input type="email" id="loginEmail" placeholder="din@epost.no" autocomplete="email">
+            </div>
+            <div class="input-group">
+                <label>Passord</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+            </div>
+            <button class="btn-primary full-width" id="loginBtn">
+                <span>Logg inn</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <!-- Register form -->
+        <div id="registerForm" class="hidden">
+            <div class="form-row two-col">
+                <div class="input-group">
+                    <label>Fornavn</label>
+                    <input type="text" id="regFirstName" placeholder="Fornavn" autocomplete="given-name">
+                </div>
+                <div class="input-group">
+                    <label>Etternavn</label>
+                    <input type="text" id="regLastName" placeholder="Etternavn" autocomplete="family-name">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>E-post</label>
+                <input type="email" id="regEmail" placeholder="din@epost.no" autocomplete="email">
+            </div>
+            <div class="input-group">
+                <label>Telefon</label>
+                <input type="tel" id="regPhone" placeholder="+47 000 00 000" autocomplete="tel">
+            </div>
+            <div class="input-group">
+                <label>Passord</label>
+                <input type="password" id="regPassword" placeholder="Min. 6 tegn" autocomplete="new-password">
+            </div>
+            <button class="btn-primary full-width" id="registerBtn">
+                <span>Opprett konto</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            </button>
+        </div>
+    </div>
+    <div class="login-bg-grid"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     APP
+═══════════════════════════════════════════ -->
+<div id="app" class="hidden">
+
+    <aside id="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-mark sm">FD</span>
+            <span class="logo-text">FiksData</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="tickets" onclick="switchView('tickets', this); return false;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <span>Saker</span>
+            </a>
+            <a href="#" class="nav-item" data-view="new-ticket" onclick="switchView('new-ticket', this); return false;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                <span>Ny sak</span>
+            </a>
+            <a href="#" class="nav-item admin-only hidden" data-view="dashboard" onclick="switchView('dashboard', this); return false;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                <span>Dashboard</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="theme-toggle" onclick="toggleTheme()" title="Bytt tema">
+                <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="user-badge">
+                <div class="avatar" id="userAvatar">?</div>
+                <div class="user-info">
+                    <span class="user-name" id="userName">Bruker</span>
+                    <span class="user-role" id="userRoleLabel">Bruker</span>
+                </div>
+            </div>
+            <button class="btn-logout" id="logoutBtn" title="Logg ut">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+        </div>
+    </aside>
+
+    <main id="main-content">
+
+        <!-- ── TICKETS VIEW ──────────────────────── -->
+        <div id="view-tickets" class="view active">
+            <div class="view-header">
+                <div>
+                    <h2>Saker</h2>
+                    <p class="view-subtitle" id="ticketCountLabel">Laster inn...</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-wrap">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="searchInput" placeholder="Søk tittel eller sak-ID…" oninput="filterTickets()">
+                    </div>
+                    <select id="filterStatus" onchange="filterTickets()">
+                        <option value="">Alle statuser</option>
+                        <option value="Åpen">Åpen</option>
+                        <option value="Pågår">Pågår</option>
+                        <option value="Lukket">Lukket</option>
+                    </select>
+                    <select id="filterCategory" onchange="filterTickets()">
+                        <option value="">Alle kategorier</option>
+                        <option value="Nettverk">Nettverk</option>
+                        <option value="Programvare">Programvare</option>
+                        <option value="Maskinvare">Maskinvare</option>
+                        <option value="Konto / Tilgang">Konto / Tilgang</option>
+                        <option value="E-post">E-post</option>
+                        <option value="Utskrift">Utskrift</option>
+                        <option value="Sikkerhet">Sikkerhet</option>
+                        <option value="Annet">Annet</option>
+                    </select>
+                </div>
+            </div>
+            <div id="tickets-container"></div>
+            <div id="empty-state" class="empty-state hidden">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <p>Ingen saker funnet</p>
+                <span>Prøv å endre filtrene eller opprett en ny sak</span>
+            </div>
+        </div>
+
+        <!-- ── NEW TICKET VIEW ───────────────────── -->
+        <div id="view-new-ticket" class="view hidden">
+            <div class="view-header">
+                <div>
+                    <h2>Ny sak</h2>
+                    <p class="view-subtitle">Fyll ut skjemaet — sak-ID tildeles automatisk</p>
+                </div>
+            </div>
+            <div class="form-card">
+
+                <!-- Tittel -->
+                <div class="input-group">
+                    <label>Tittel <span class="required">*</span></label>
+                    <input type="text" id="ticketTitle" placeholder="Kort og presis beskrivelse av problemet">
+                </div>
+
+                <!-- Kategori + Påvirkning -->
+                <div class="form-row two-col">
+                    <div class="input-group">
+                        <label>Kategori <span class="required">*</span></label>
+                        <select id="ticketCategory">
+                            <option value="">— Velg kategori —</option>
+                            <option value="Nettverk">Nettverk</option>
+                            <option value="Programvare">Programvare</option>
+                            <option value="Maskinvare">Maskinvare</option>
+                            <option value="Konto / Tilgang">Konto / Tilgang</option>
+                            <option value="E-post">E-post</option>
+                            <option value="Utskrift">Utskrift</option>
+                            <option value="Sikkerhet">Sikkerhet</option>
+                            <option value="Annet">Annet</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Påvirkning</label>
+                        <select id="ticketImpact">
+                            <option value="Én bruker">Én bruker</option>
+                            <option value="Flere brukere" selected>Flere brukere</option>
+                            <option value="Hele avdelingen">Hele avdelingen</option>
+                            <option value="Hele organisasjonen">Hele organisasjonen</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Oppdaget + Sted/utstyr -->
+                <div class="form-row two-col">
+                    <div class="input-group">
+                        <label>Når ble problemet oppdaget?</label>
+                        <input type="datetime-local" id="ticketDiscovered">
+                    </div>
+                    <div class="input-group">
+                        <label>Berørt utstyr / sted</label>
+                        <input type="text" id="ticketAsset" placeholder="f.eks. PC-navn, rom, skriver…">
+                    </div>
+                </div>
+
+                <!-- Beskrivelse -->
+                <div class="input-group">
+                    <label>Beskrivelse <span class="required">*</span></label>
+                    <textarea id="ticketDescription" placeholder="Beskriv problemet i detalj. Hva skjer? Hva har du prøvd? Noen feilmeldinger?" rows="5"></textarea>
+                </div>
+
+                <!-- Hva er allerede prøvd -->
+                <div class="input-group">
+                    <label>Hva er allerede forsøkt?</label>
+                    <textarea id="ticketTried" placeholder="Beskriv steg du allerede har prøvd for å løse problemet." rows="3"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn-secondary" onclick="switchView('tickets', document.querySelector('[data-view=tickets]')); return false;">Avbryt</button>
+                    <button class="btn-primary" id="createBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Opprett sak
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── DASHBOARD VIEW (admin) ────────────── -->
+        <div id="view-dashboard" class="view hidden">
+            <div class="view-header">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p class="view-subtitle">Oversikt over alle saker</p>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon open">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="statOpen">—</div>
+                        <div class="stat-label">Åpne saker</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon progress">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="statProgress">—</div>
+                        <div class="stat-label">Pågår</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon closed">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="statClosed">—</div>
+                        <div class="stat-label">Løste saker</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="statTotal">—</div>
+                        <div class="stat-label">Totalt</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TICKET MODAL
+═══════════════════════════════════════════ -->
+<div id="ticket-modal" class="modal-overlay hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <div style="min-width:0;flex:1;">
+                <div class="modal-ticket-id" id="modal-ticket-id"></div>
+                <h3 id="modal-title">Saktittel</h3>
+                <div class="modal-meta" id="modal-meta"></div>
+            </div>
+            <button class="modal-close" onclick="closeModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+
+            <!-- Ticket info grid -->
+            <div class="ticket-info-grid" id="modal-info-grid"></div>
+
+            <!-- Description -->
+            <div class="info-section">
+                <div class="info-section-label">Beskrivelse</div>
+                <div class="modal-description" id="modal-description"></div>
+            </div>
+
+            <!-- Tried -->
+            <div class="info-section" id="modal-tried-wrap">
+                <div class="info-section-label">Allerede forsøkt</div>
+                <div class="modal-description" id="modal-tried"></div>
+            </div>
+
+            <!-- Admin controls -->
+            <div class="admin-controls hidden" id="adminControls">
+                <div class="admin-section-label">Admin — endre sak</div>
+                <div class="admin-row">
+                    <div class="input-group sm">
+                        <label>Status</label>
+                        <select id="modalStatus" onchange="changeStatusModal()">
+                            <option value="Åpen">🔴 Åpen</option>
+                            <option value="Pågår">🟡 Pågår</option>
+                            <option value="Lukket">🟢 Lukket</option>
+                        </select>
+                    </div>
+                    <button class="btn-danger" onclick="deleteTicketModal()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                        Slett sak
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="messages-section">
+                <h4>Meldinger</h4>
+                <div class="messages-list" id="modal-messages"></div>
+                <div class="message-input-wrap">
+                    <input type="text" id="modalMsgInput" placeholder="Skriv en melding…" onkeydown="if(event.key==='Enter') sendModalMessage()">
+                    <button class="btn-send" onclick="sendModalMessage()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════ -->
+<script>
+    // Theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    function toggleTheme() {
+        const html = document.documentElement;
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    }
+
+    // Tab switcher (login/register)
+    function switchTab(tab) {
+        document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+        document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+        document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+        document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+        ['loginEmail','loginPassword','regFirstName','regLastName','regEmail','regPhone','regPassword']
+            .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    }
+
+    // View switcher
+    function switchView(name, el) {
+        document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+        const target = document.getElementById('view-' + name);
+        if (target) target.classList.remove('hidden');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        if (el) el.classList.add('active');
+
+        // Clear new-ticket form when leaving
+        if (name !== 'new-ticket') {
+            ['ticketTitle','ticketDescription','ticketTried','ticketAsset'].forEach(id => {
+                const el = document.getElementById(id); if (el) el.value = '';
+            });
+            const cat = document.getElementById('ticketCategory');
+            const imp = document.getElementById('ticketImpact');
+            const dis = document.getElementById('ticketDiscovered');
+            if (cat) cat.value = '';
+            if (imp) imp.value = 'Flere brukere';
+            if (dis) dis.value = '';
+        }
+
+        // Clear search/filters on tickets view
+        if (name === 'tickets') {
+            ['searchInput','filterStatus','filterCategory'].forEach(id => {
+                const el = document.getElementById(id); if (el) el.value = '';
+            });
+            if (typeof filterTickets === 'function') filterTickets();
+        }
+    }
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
